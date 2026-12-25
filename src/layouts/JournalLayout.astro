@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import JournalSidebar from "../components/JournalSidebar.astro";
+
+interface Props {
+  title: string;
+  journal: "ijcst" | "ijacet";
+  active?: string;
+}
+const { title, journal, active } = Astro.props;
+---
+
+<Layout title={title}>
+  <main class="site-main">
+    <section
+      class="journal-layout"
+      style="display: grid; grid-template-columns: 300px 1fr; gap: 40px; max-width: 1200px; margin: 60px auto; padding: 0 20px;"
+    >
+      <aside>
+        <JournalSidebar journal={journal} active={active} />
+      </aside>
+
+      <div class="journal-content">
+        <slot />
+      </div>
+    </section>
+  </main>
+</Layout>

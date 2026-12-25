@@ -1,0 +1,55 @@
+---
+interface Props {
+  journal: "ijcst" | "ijacet";
+  active?: string;
+}
+const { journal, active = "about" } = Astro.props;
+
+const boardHref =
+  journal === "ijcst" ? "/editorial-board/ijcst" : "/editorial-board/ijacet";
+
+const links = [
+  { id: "about", label: "About the Journal", href: journal === "ijcst" ? "/journal/ijcst" : "/journal/ijacet" },
+  { id: "editorial", label: "Editorial Board", href: boardHref },
+  { id: "current", label: "Current Issue", href: "/archives" },
+  { id: "archives", label: "All Archives", href: "/archives" },
+  { id: "submit", label: "Submit Manuscript", href: "/contact" },
+  { id: "guidelines", label: "Author Guidelines", href: "/author-guidelines" },
+  { id: "ethics", label: "Publication Ethics", href: "/publication-ethics" },
+];
+---
+
+<div class="sidebar-nav">
+  {
+    links.map((l) => (
+      <a
+        href={l.href}
+        class:list={["sidebar-link", { active: active === l.id }]}
+      >
+        {l.label}
+      </a>
+    ))
+  }
+</div>
+
+<div
+  style="margin-top: 30px; background: var(--bg-light); padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;"
+>
+  <h3
+    style="font-size: 18px; margin-bottom: 10px; color: var(--secondary-color);"
+  >
+    Journal Details
+  </h3>
+  <p style="font-size: 14px; margin-bottom: 5px;">
+    <strong>E-ISSN:</strong> xxxx-xxxx
+  </p>
+  <p style="font-size: 14px; margin-bottom: 5px;">
+    <strong>Frequency:</strong> Quarterly
+  </p>
+  <p style="font-size: 14px; margin-bottom: 5px;">
+    <strong>Language:</strong> English
+  </p>
+  <p style="font-size: 14px; margin-bottom: 5px;">
+    <strong>Publisher:</strong> Rax Publications
+  </p>
+</div>
